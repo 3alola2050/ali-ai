@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALI AI - Intelligent Assistant</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#090d18;
+ color:#f5f7ff;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+ display:flex;
+}
+.sidebar{
+ width:250px;
+ background:#101728;
+ padding:25px 18px;
+ border-right:1px solid #263047;
+}
+.logo{font-size:27px;font-weight:bold;color:#8b9cff}
+.logo span{color:#fff}
+.new{
+ width:100%;padding:13px;margin-top:35px;
+ background:#26365c;color:white;
+ border:1px solid #5367a4;border-radius:10px;
+ font-size:15px;cursor:pointer;
+}
+.tag{color:#7f8ca8;font-size:12px;margin-top:35px}
+.main{
+ flex:1;display:flex;flex-direction:column;
+ min-width:0;
+}
+header{
+ padding:20px 25px;border-bottom:1px solid #263047;
+ display:flex;justify-content:space-between;align-items:center;
+}
+.status{color:#6ee7b7;font-size:12px}
+.content{
+ flex:1;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;
+ padding:25px;overflow:auto;
+}
+h1{font-size:38px;margin:0 0 12px}
+.subtitle{color:#9ba8c4;text-align:center}
+.suggestions{
+ display:flex;gap:10px;flex-wrap:wrap;
+ justify-content:center;margin:30px 0;
+}
+.suggestions button{
+ background:#151f35;color:#dce4ff;
+ border:1px solid #2e3d5d;
+ border-radius:12px;padding:12px;cursor:pointer;
+}
+.messages{width:100%;max-width:750px}
+.message{
+ padding:15px 18px;border-radius:14px;
+ margin:12px 0;line-height:1.6;white-space:pre-wrap;
+}
+.user{background:#243454;margin-left:15%}
+.ai{background:#151f35;margin-right:15%}
+.composer{
+ width:100%;max-width:750px;
+ background:#151f2e;border:1px solid #34425f;
+ border-radius:15px;padding:10px;
+ display:flex;gap:10px;
+}
+input{
+ flex:1;min-width:0;background:transparent;
+ border:0;outline:0;color:white;font-size:16px;
+ padding:10px;
+}
+.send{
+ background:#7488ff;color:white;border:0;
+ border-radius:10px;padding:12px 20px;
+ cursor:pointer;font-weight:bold;
+}
+footer{color:#74819b;text-align:center;font-size:11px;padding:15px}
+@media(max-width:600px){
+ .sidebar{display:none}
+ h1{font-size:30px}
+ header{padding:16px}
+ .content{padding:18px}
+}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+ <div class="logo">ALI <span>AI</span></div>
+ <button class="new" onclick="clearChat()">+ New Chat</button>
+ <div class="tag">YOUR PERSONAL AI</div>
+ <p style="color:#9ba8c4;font-size:13px">Independent AI Project</p>
+</aside>
+
+<main class="main">
+ <header>
+  <strong>ALI AI Assistant</strong>
+  <span class="status">● Prototype v0.1</span>
+ </header>
+
+ <section class="content" id="content">
+  <h1>Welcome to ALI AI</h1>
+  <p class="subtitle">Your vision. Your intelligence. Your future.</p>
+
+  <div class="suggestions">
+   <button onclick="suggest('What can you do?')">What can you do?</button>
+   <button onclick="suggest('Help me build a business')">Build a business</button>
+   <button onclick="suggest('Explain artificial intelligence')">Explore AI</button>
+  </div>
+
+  <div class="messages" id="messages"></div>
+
+  <div class="composer">
+   <input id="prompt" placeholder="Ask ALI AI anything..."
+    onkeydown="if(event.key==='Enter')sendMessage()">
+   <button class="send" onclick="sendMessage()">Send</button>
+  </div>
+ </section>
+
+ <footer>ALI AI · Early Development · Built with ambition</footer>
+</main>
+
+<script>
+function suggest(text){
+ document.getElementById('prompt').value=text;
+ sendMessage();
+}
+
+function addMessage(text,type){
+ const box=document.createElement('div');
+ box.className='message '+type;
+ box.textContent=text;
+ document.getElementById('messages').appendChild(box);
+ return box;
+}
+
+function sendMessage(){
+ const input=document.getElementById('prompt');
+ const text=input.value.trim();
+ if(!text)return;
+
+ addMessage(text,'user');
+ input.value='';
+
+ addMessage(
+  'Welcome to ALI AI! This is our first interface prototype. The AI model is not connected yet. We are building the intelligence system step by step.',
+  'ai'
+ );
+}
+
+function clearChat(){
+ document.getElementById('messages').innerHTML='';
+ document.getElementById('prompt').value='';
+}
+</script>
+</body>
+</html>
